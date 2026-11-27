@@ -1,0 +1,470 @@
+/* ============================================================
+   孙杨昕 · Founder Profile
+   精密科技商业风（Architectural Swiss Tech Grid）
+   零外部依赖 · 无外部字体 / CDN
+   ============================================================ */
+
+:root {
+  /* 色彩体系 */
+  --bg: #F8FAFA;
+  --canvas: #FFFFFF;
+  --line: #E2E8F0;
+  --grid-line: rgba(15, 45, 44, 0.045);
+
+  --ink: #091516;      /* 主标题与重点 */
+  --ink-2: #0F172A;    /* 标题与重点备选 */
+  --body-c: #475569;   /* 正文 */
+  --muted: #64748B;    /* 辅助信息与时间戳 */
+
+  --dark: #0B2928;     /* 深墨青 */
+  --terminal: #0B2223; /* 深空终端底色 */
+  --teal: #14B8A6;     /* 青绿高亮 */
+  --teal-deep: #0F524C;
+  --teal-underline: #99D5CF;
+
+  --hl-ink: #0B2E2B;
+  --hl-bg: #E3F1EE;
+
+  /* 字体栈 */
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--body-c);
+  background-color: var(--bg);
+  /* 32px × 32px 工程微网格底纹 */
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal-deep);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- 主内容画布：表格化建筑感 ---------- */
+.canvas {
+  max-width: 780px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--canvas);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+/* ---------- 模块 1：顶部精密状态栏 ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 14px 40px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-name {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.topbar-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ---------- 模块 2：Hero ---------- */
+.hero {
+  padding: 46px 40px 42px;
+}
+
+.hero-id {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero h1 {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.hero-sep {
+  align-self: center;
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+
+.hero-sub {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.hero-statement {
+  margin-top: 22px;
+  max-width: 640px;
+  font-size: 21px;
+  line-height: 1.62;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* 首屏主命题重点标记 */
+.hero-statement em {
+  font-style: normal;
+  color: var(--teal-deep);
+  border-bottom: 2px solid var(--teal-underline);
+  padding-bottom: 2px;
+}
+
+.hero-actions {
+  margin-top: 28px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 按钮体系 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--dark);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover { background: #103634; }
+
+.btn-ghost {
+  background: #FFFFFF;
+  color: var(--ink-2);
+  border-color: #CBD5E1;
+}
+
+.btn-ghost:hover {
+  border-color: var(--teal-deep);
+  color: var(--teal-deep);
+}
+
+/* ---------- 模块 3：三大商业体量通栏 ---------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.metric {
+  padding: 26px 32px;
+  min-width: 0;
+}
+
+.metric + .metric { border-left: 1px solid var(--line); }
+
+.metric-num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--dark);
+  white-space: nowrap;
+}
+
+.metric-label {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.metric-label strong {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* ---------- 模块 4：当前创业项目终端舱 ---------- */
+.venture {
+  background: var(--terminal);
+  color: #A9BAB9;
+}
+
+.venture-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding: 38px 40px 0;
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5EEAD4;
+}
+
+.venture-title {
+  margin-top: 12px;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+}
+
+.btn-venture {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 11px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  background: var(--teal);
+  color: #062A26;
+  transition: background-color 0.15s ease;
+}
+
+.btn-venture:hover { background: #10A392; }
+.btn-venture .mono { font-weight: 700; }
+
+.venture-intro {
+  padding: 18px 40px 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.venture-intro strong,
+.venture-judgment strong {
+  font-weight: 600;
+  color: #F1F5F5;
+}
+
+.venture-judgment {
+  margin-top: 26px;
+  padding: 20px 40px 34px;
+  border-top: 1px solid rgba(94, 234, 212, 0.22);
+}
+
+.venture-judgment p {
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+/* ---------- 模块 5：过往核心战绩 ---------- */
+.record-title {
+  padding: 36px 40px 4px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+}
+
+.entries { margin-top: 14px; }
+
+.entry {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 8px 28px;
+  padding: 24px 40px;
+}
+
+.entry + .entry { border-top: 1px solid var(--line); }
+.entries .entry:first-child { border-top: 1px solid var(--line); }
+
+.entry-time {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--muted);
+  padding-top: 3px;
+  white-space: nowrap;
+}
+
+.entry-body h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.entry-body p {
+  margin-top: 7px;
+  font-size: 14px;
+  line-height: 1.78;
+}
+
+/* 行内战绩高亮（Inline Metric Highlight） */
+.hl {
+  font-weight: 600;
+  color: var(--hl-ink);
+  background-color: var(--hl-bg);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-body strong {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* ---------- 模块 6：页脚 ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  padding: 26px 40px 30px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-edu {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 480px;
+}
+
+.footer-link {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--teal-deep);
+  text-decoration: none;
+}
+
+.footer-link:hover { text-decoration: underline; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 100;
+  transform: translate(-50%, -140%);
+  opacity: 0;
+  padding: 11px 18px;
+  border-radius: 5px;
+  background: var(--dark);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(9, 21, 22, 0.28);
+  transition: transform 0.28s ease, opacity 0.28s ease;
+  pointer-events: none;
+  max-width: min(92vw, 480px);
+}
+
+.toast.is-show {
+  transform: translate(-50%, 18px);
+  opacity: 1;
+}
+
+/* ---------- 响应式：移动端 ---------- */
+@media (max-width: 640px) {
+  .canvas {
+    border-left: none;
+    border-right: none;
+  }
+
+  .topbar { padding: 12px 24px; }
+  .topbar-meta { font-size: 11.5px; }
+
+  .hero { padding: 36px 24px 34px; }
+  .hero h1 { font-size: 30px; }
+  .hero-statement { font-size: 17.5px; line-height: 1.65; }
+  .hero-actions .btn { flex: 1 1 auto; justify-content: center; padding: 12px 14px; }
+
+  .metrics { grid-template-columns: 1fr; }
+  .metric { padding: 20px 24px; }
+  .metric + .metric {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .metric-num { font-size: 21px; }
+
+  .venture-head { padding: 30px 24px 0; }
+  .venture-intro { padding: 16px 24px 0; }
+  .venture-judgment { padding: 18px 24px 28px; }
+
+  .record-title { padding: 30px 24px 4px; }
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 22px 24px;
+  }
+  .entry-time { padding-top: 0; }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 24px;
+  }
+}
+
+/* ---------- 动效降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
