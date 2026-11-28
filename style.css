@@ -62,7 +62,7 @@ body {
 
 /* ---------- 主内容画布：表格化建筑感 ---------- */
 .canvas {
-  max-width: 780px;
+  max-width: 900px;
   margin: 0 auto;
   min-height: 100vh;
   background: var(--canvas);
@@ -80,7 +80,7 @@ body {
   align-items: center;
   gap: 8px 16px;
   flex-wrap: wrap;
-  padding: 14px 40px;
+  padding: 13px 44px;
   background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--line);
 }
@@ -102,7 +102,7 @@ body {
 
 /* ---------- 模块 2：Hero ---------- */
 .hero {
-  padding: 46px 40px 42px;
+  padding: 36px 44px 32px;
 }
 
 .hero-id {
@@ -134,10 +134,10 @@ body {
 }
 
 .hero-statement {
-  margin-top: 22px;
-  max-width: 640px;
+  margin-top: 14px;
+  max-width: 720px;
   font-size: 21px;
-  line-height: 1.62;
+  line-height: 1.58;
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -151,7 +151,7 @@ body {
 }
 
 .hero-actions {
-  margin-top: 28px;
+  margin-top: 20px;
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
@@ -201,7 +201,7 @@ body {
 }
 
 .metric {
-  padding: 26px 32px;
+  padding: 20px 36px;
   min-width: 0;
 }
 
@@ -241,7 +241,7 @@ body {
   align-items: flex-start;
   gap: 16px 24px;
   flex-wrap: wrap;
-  padding: 38px 40px 0;
+  padding: 30px 44px 0;
 }
 
 .kicker {
@@ -281,9 +281,9 @@ body {
 .btn-venture .mono { font-weight: 700; }
 
 .venture-intro {
-  padding: 18px 40px 0;
+  padding: 14px 44px 0;
   font-size: 14.5px;
-  line-height: 1.85;
+  line-height: 1.78;
 }
 
 .venture-intro strong,
@@ -293,32 +293,32 @@ body {
 }
 
 .venture-judgment {
-  margin-top: 26px;
-  padding: 20px 40px 34px;
+  margin-top: 20px;
+  padding: 16px 44px 28px;
   border-top: 1px solid rgba(94, 234, 212, 0.22);
 }
 
 .venture-judgment p {
   font-size: 13.5px;
-  line-height: 1.85;
+  line-height: 1.75;
 }
 
 /* ---------- 模块 5：过往核心战绩 ---------- */
 .record-title {
-  padding: 36px 40px 4px;
+  padding: 28px 44px 2px;
   font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--ink-2);
 }
 
-.entries { margin-top: 14px; }
+.entries { margin-top: 8px; }
 
 .entry {
   display: grid;
-  grid-template-columns: 168px 1fr;
-  gap: 8px 28px;
-  padding: 24px 40px;
+  grid-template-columns: 184px 1fr;
+  gap: 6px 28px;
+  padding: 18px 44px;
 }
 
 .entry + .entry { border-top: 1px solid var(--line); }
@@ -338,13 +338,13 @@ body {
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--ink-2);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .entry-body p {
-  margin-top: 7px;
+  margin-top: 6px;
   font-size: 14px;
-  line-height: 1.78;
+  line-height: 1.72;
 }
 
 /* 行内战绩高亮（Inline Metric Highlight） */
@@ -369,7 +369,7 @@ body {
   align-items: baseline;
   gap: 8px 24px;
   flex-wrap: wrap;
-  padding: 26px 40px 30px;
+  padding: 20px 44px 24px;
   border-top: 1px solid var(--line);
 }
 
